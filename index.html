@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oslas.lt – Lietuviams Norvegijoje</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: rgba(255,255,255,0.08);
+      --text: #eef2ff;
+      --muted: #c7d2fe;
+      --accent: #60a5fa;
+      --accent-2: #22c55e;
+      --border: rgba(255,255,255,0.14);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #08101e 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 16, 30, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .badge-sale {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #dcfce7;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(8,16,30,0.86) 0%, rgba(8,16,30,0.58) 45%, rgba(8,16,30,0.78) 100%),
+        url('https://commons.wikimedia.org/wiki/Special:FilePath/Oslo%20Opera%20House.JPG') center/cover no-repeat;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      padding: 72px 0;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.02;
+      margin: 16px 0;
+      max-width: 12ch;
+    }
+
+    .lead {
+      max-width: 60ch;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      transition: transform .2s ease, opacity .2s ease, background .2s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      border: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3,
+    .section h2 {
+      margin-top: 0;
+    }
+
+    .hero-card p,
+    .section p,
+    .section li {
+      color: var(--muted);
+    }
+
+    .meta {
+      display: grid;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .meta-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+    }
+
+    section.section {
+      padding: 80px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .info-card h3,
+    .gallery-card h3,
+    .timeline-card h3,
+    .sale-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .gallery-card img {
+      aspect-ratio: 16/10;
+      object-fit: cover;
+    }
+
+    .gallery-card .content {
+      padding: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid rgba(96,165,250,0.35);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(96,165,250,0.12);
+    }
+
+    .highlight {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .sale-box {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .price {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1;
+      margin: 16px 0 10px;
+    }
+
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .checklist li {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+    }
+
+    .footer {
+      padding: 26px 0 50px;
+      color: #a5b4fc;
+      font-size: 0.95rem;
+    }
+
+    .mini {
+      font-size: 0.88rem;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2,
+      .sale-box {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head,
+      .nav {
+        align-items: start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .menu { display: none; }
+      h1 { max-width: 100%; }
+      .wrap { width: min(var(--max), calc(100% - 22px)); }
+      .card { border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a href="#pradzia" class="logo">Oslas<span>.lt</span></a>
+      <nav class="menu">
+        <a href="#apie">Apie</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#istorija">Oslo istorija</a>
+        <a href="#parduodama">Parduodama</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="pradzia">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="badge-sale">⚡ Domenas ir svetainė parduodami</div>
+          <h1>Lietuviams Norvegijoje – vienoje vietoje</h1>
+          <p class="lead">
+            Oslas.lt – moderni, reprezentatyvi svetainė lietuvių bendruomenei Norvegijoje.
+            Tinka naujienoms, paslaugų katalogui, bendruomenės informacijai, reklamai arba kaip stiprus
+            nišinis projektas su aiškia auditorija.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#parduodama">Žiūrėti pardavimo informaciją</a>
+            <a class="btn btn-secondary" href="#istorija">Atrasti Oslo istoriją</a>
+          </div>
+        </div>
+
+        <aside class="card hero-card">
+          <h3>Ką galima talpinti šiame projekte?</h3>
+          <p>
+            Svetainė gali būti naudojama kaip informacinis portalas, verslų katalogas, bendruomenės naujienų puslapis,
+            darbo skelbimų vieta arba reklaminė platforma Norvegijoje gyvenantiems lietuviams.
+          </p>
+          <div class="meta">
+            <div class="meta-item"><strong>Niša:</strong> lietuviai Norvegijoje</div>
+            <div class="meta-item"><strong>Domenas:</strong> oslas.lt</div>
+            <div class="meta-item"><strong>Paskirtis:</strong> portalas / bendruomenė / katalogas / reklama</div>
+            <div class="meta-item"><strong>Statusas:</strong> <span class="highlight">parduodama</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="apie">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Apie projektą</h2>
+            <p>Aiškus, lietuviškas, patrauklus puslapis su Oslo tematika ir stipriu pardavimo akcentu.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card info-card">
+            <h3>Lietuviška auditorija</h3>
+            <p>Turinys pateikiamas lietuvių kalba ir orientuotas į žmones, kurie gyvena, dirba arba planuoja įsikurti Norvegijoje.</p>
+          </article>
+          <article class="card info-card">
+            <h3>Oslo tematika</h3>
+            <p>Puslapyje panaudoti Oslo vaizdai, trumpi istoriniai faktai ir miesto identitetą pabrėžiantys akcentai.</p>
+          </article>
+          <article class="card info-card">
+            <h3>Lengva plėsti</h3>
+            <p>Galima pridėti skelbimus, paslaugų puslapius, SEO straipsnius, naujienas, reklamos vietas ir kontaktų formas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galerija">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Oslo galerija</h2>
+            <p>Keli žinomi miesto vaizdai, kurie kuria reprezentatyvų ir patikimą įspūdį.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card gallery-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oslo%20Opera%20House.JPG" alt="Oslo operos rūmai" />
+            <div class="content">
+              <h3>Oslo operos rūmai</h3>
+              <p>Vienas ryškiausių šiuolaikinio Oslo simbolių prie vandens.</p>
+            </div>
+          </article>
+          <article class="card gallery-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Oslo%20Akershus%20Fortress.JPG" alt="Akershus tvirtovė Osle" />
+            <div class="content">
+              <h3>Akershus tvirtovė</h3>
+              <p>Istorinis miesto gynybinis centras ir viena svarbiausių vietų Oslo istorijoje.</p>
+            </div>
+          </article>
+          <article class="card gallery-card">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Karl%20Johans%20Gate%2C%20Oslo.jpg" alt="Karl Johans gatvė Osle" />
+            <div class="content">
+              <h3>Karl Johans gate</h3>
+              <p>Pagrindinė miesto gatvė, jungianti centrinę dalį su svarbiais sostinės objektais.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="istorija">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Trumpa Oslo istorija</h2>
+            <p>Trumpas istorinis blokas, kurį galima naudoti kaip reprezentacinį turinį pagrindiniame puslapyje.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card timeline-card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <h3>~1040 m.</h3>
+                <p>Oslo pradžia siejama su karaliaus Haraldo Hardrados laikais, kai miestas ėmė formuotis kaip svarbi gyvenvietė ir prekybos vieta.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>1070 m.</h3>
+                <p>Miestas tapo vyskupystės centru, o tai sustiprino jo religinę ir politinę reikšmę Norvegijoje.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Apie 1300 m.</h3>
+                <p>Valdant Haakonui V, Oslas įgijo sostinės vaidmenį, o Akershus tvirtovė tapo svarbia valdžios ir gynybos vieta.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>1624 m.</h3>
+                <p>Po didelio gaisro miestas buvo perkeltas arčiau Akershus ir pervadintas Christiania vardu.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>1925 m.</h3>
+                <p>Miestui buvo grąžintas Oslo vardas, kuris šiandien yra vienas stipriausių Skandinavijos sostinių vardų.</p>
+              </div>
+            </div>
+          </article>
+          <article class="card timeline-card">
+            <h3>Kodėl Oslo tema veikia?</h3>
+            <p>
+              Oslas lietuviams Norvegijoje reiškia ne tik sostinę, bet ir darbo galimybes, bendruomenę,
+              paslaugas, gyvenimo pradžią naujoje šalyje ir verslo nišą. Todėl domenas <strong>oslas.lt</strong>
+              turi aiškią kryptį ir gerai įsimenamą pavadinimą.
+            </p>
+            <p>
+              Šis projektas gali tapti vieta skelbimams, advokatų ar buhalterių paslaugoms, būsto paieškai,
+              lietuviškų įmonių katalogui, naujienoms apie Norvegiją bei bendruomenės renginiams.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="parduodama">
+      <div class="wrap">
+        <div class="card sale-card">
+          <div class="sale-box">
+            <div>
+              <div class="badge-sale">Pasiūlymas investuotojui arba verslui</div>
+              <h2>Parduodama: Oslas.lt domenas ir svetainės projektas</h2>
+              <p>
+                Tinkamas variantas žmogui ar įmonei, kuri nori startuoti su nišiniu portalu lietuviams Norvegijoje.
+                Galima perimti kaip paruoštą pagrindą ir iš karto plėsti turinį, SEO ar reklamos kryptį.
+              </p>
+              <div class="price">Kaina: sutartinė</div>
+              <div class="actions">
+                <a class="btn btn-primary" href="mailto:kontaktai@oslas.lt">Susisiekti dėl įsigijimo</a>
+                <a class="btn btn-secondary" href="#pradzia">Grįžti į pradžią</a>
+              </div>
+            </div>
+            <div>
+              <ul class="checklist">
+                <li>✔ Aiškus nišinis domenas lietuvių auditorijai</li>
+                <li>✔ Modernus vieno puslapio dizainas</li>
+                <li>✔ Oslo tematika ir miesto istorijos turinys</li>
+                <li>✔ Paruošta GitHub talpinimui</li>
+                <li>✔ Lengva plėsti į portalą ar katalogą</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>Oslas.lt</strong> – svetainės koncepcija lietuviams Norvegijoje.</p>
+      <p class="mini">Nuotraukų šaltiniai kode panaudoti per Wikimedia Commons nuorodas. Kontaktinį el. paštą, kainą ir tekstus galima lengvai pakeisti.</p>
+    </div>
+  </footer>
+</body>
+</html>
